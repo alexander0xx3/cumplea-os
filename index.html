@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz 23 Cumpleaños Mi Amor</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    <div class="confetti-container" id="confettiContainer"></div>
+    
+    <!-- Modal para imagen ampliada -->
+    <div class="modal" id="imageModal">
+        <span class="close-btn" id="closeModal">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div class="modal-caption" id="modalCaption"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>¡Feliz Cumpleaños Mi Amor!</h1>
+            <h2>Celebrando tus 23 años</h2>
+            <div class="age-display">
+                <span class="number">2</span>
+                <span class="number">3</span>
+            </div>
+        </header>
+        
+        <div class="birthday-card floating">
+            <p>Hoy es un día especial porque el mundo te recibió hace 23 años. Eres la persona más increíble que conozco y quiero celebrarte como te mereces.</p>
+        </div>
+        
+        <div class="photo-gallery">
+            <div class="photo-item" data-src="images/foto1.jpg">
+                <img src="images/foto1.jpg" alt="Nuestro momento especial">
+                <div class="photo-overlay">Nuestro momento especial ❤️</div>
+            </div>
+            <div class="photo-item" data-src="images/foto2.jpg">
+                <img src="images/foto2.jpg" alt="Tu sonrisa favorita">
+                <div class="photo-overlay">Tu sonrisa favorita 😊</div>
+            </div>
+            <div class="photo-item" data-src="images/foto3.jpg">
+                <img src="images/foto3.jpg" alt="Aventuras juntos">
+                <div class="photo-overlay">Aventuras juntos 🌟</div>
+            </div>
+            <div class="photo-item" data-src="images/foto4.jpg">
+                <img src="images/foto4.jpg" alt="Mi persona favorita">
+                <div class="photo-overlay">Mi persona favorita 💕</div>
+            </div>
+            <div class="photo-item" data-src="images/foto5.jpg">
+                <img src="images/foto5.jpg" alt="Recuerdos inolvidables">
+                <div class="photo-overlay">Recuerdos inolvidables 📸</div>
+            </div>
+            <div class="photo-item" data-src="images/foto6.jpg">
+                <img src="images/foto6.jpg" alt="Te amo infinito">
+                <div class="photo-overlay">Te amo infinito ∞</div>
+            </div>
+            <div class="photo-item" data-src="images/foto7.jpg">
+                <img src="images/foto7.jpg" alt="Nuestra felicidad">
+                <div class="photo-overlay">Nuestra felicidad 🌈</div>
+            </div>
+            <div class="photo-item" data-src="images/foto8.jpg">
+                <img src="images/foto8.jpg" alt="Siempre juntos">
+                <div class="photo-overlay">Siempre juntos 💑</div>
+            </div>
+        </div>
+        
+        <div class="music-player">
+            <h3>Nuestra Canción: Kali Uchis - Si No Es Contigo</h3>
+            <div class="player-controls">
+                <button class="control-btn" id="playBtn">▶</button>
+                <button class="control-btn" id="pauseBtn">⏸</button>
+                <button class="control-btn" id="stopBtn">⏹</button>
+                <div class="volume-control">
+                    <span>🔊</span>
+                    <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.7">
+                </div>
+            </div>
+            <audio id="birthdaySong" loop>
+                <source src="audio/si-no-es-contigo.mp3" type="audio/mpeg">
+                Tu navegador no soporta el elemento de audio.
+            </audio>
+            <div class="song-lyrics">
+                <p>"Si no es contigo, mejor me quedo soloo..."</p>
+            </div>
+        </div>
+        
+        <div class="message-section">
+            <h3>Un mensaje especial para ti</h3>
+            <div class="love-letter">
+                <p>Mi amor,</p>
+                <p>En este día tan especial, quiero recordarte lo increíble que eres. Eres la persona más maravillosa que he conocido y cada día a tu lado es un regalo.</p>
+                <p>Celebro tu existencia, tu sonrisa, tu forma de ser y todo lo que aportas a mi vida. Espero que este año 23 esté lleno de alegrías, éxitos y momentos inolvidables.</p>
+                <p>Te amo más de lo que las palabras pueden expresar.</p>
+                <p>Con todo mi amor,<br>Tu panchis</p>
+            </div>
+        </div>
+        
+        <div class="countdown-section">
+            <h3>¿Cuánto falta para tu próximo cumpleaños?</h3>
+            <div class="countdown-timer">
+                <div class="time-unit">
+                    <span id="days">0</span>
+                    <small>Días</small>
+                </div>
+                <div class="time-unit">
+                    <span id="hours">0</span>
+                    <small>Horas</small>
+                </div>
+                <div class="time-unit">
+                    <span id="minutes">0</span>
+                    <small>Minutos</small>
+                </div>
+                <div class="time-unit">
+                    <span id="seconds">0</span>
+                    <small>Segundos</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="interactive-elements">
+            <button class="interactive-btn" id="heartBtn">❤️ Lluvia de Corazones</button>
+            <button class="interactive-btn" id="confettiBtn">🎉 Fiesta de Confeti</button>
+            <button class="interactive-btn" id="messageBtn">💌 Mensaje Sorpresa</button>
+            <button class="interactive-btn" id="memoryBtn">📸 Álbum de Recuerdos</button>
+        </div>
+        
+        <div class="memory-album hidden" id="memoryAlbum">
+            <h3>Nuestro Álbum de Recuerdos</h3>
+            <div class="memories-grid" id="memoriesGrid">
+                <!-- Las fotos de recuerdos se generarán con JavaScript -->
+            </div>
+            <button class="close-album" id="closeAlbum">Cerrar Álbum</button>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Creado con ❤️ para el cumpleaños número 23 de mi novia</p>
+        <p class="secret-message">Eres mi persona favorita en todo el universo</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
